@@ -41,8 +41,8 @@ sbatch --array=1,2,3,4,11,13 "$JOB"
 sbatch --array=0,6,8,9 --mem=8G -t 02:00:00 "$JOB"
 # large (n 5-7k)
 sbatch --array=5,7,10 --mem=12G -t 05:00:00 "$JOB"
-# r. sierrae (n 26.8k)
-sbatch --array=12 --mem=40G -t 1-00:00:00 "$JOB"
+# r. sierrae (n 26.8k): first run timed out at 24 h (~80% done, MaxRSS 4.6 GB)
+sbatch --array=12 --mem=16G -t 2-00:00:00 "$JOB"
 
 echo
 echo "Submitted 4 array jobs (14 species). Check status with: squeue -u \$USER"
