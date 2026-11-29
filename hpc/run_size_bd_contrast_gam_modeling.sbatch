@@ -34,10 +34,13 @@
 #   small (n < 1k): 1, 2, 3, 4, 11, 13    est <= 0.07 h       -> 1 h / 4G (the defaults)
 #   intermediate (n 1-3k): 0, 6, 8, 9     est <= 0.38 h       -> 2 h / 8G
 #   large (n 5-7k): 5, 7, 10              est 0.85-1.7 h      -> 5 h / 12G
-#   sierrae (n 26.8k): 12                 measured > 24 h     -> 48 h / 16G
-#     (first run 2026-11-28 at 24 h / 40G: timed out at ~80% of sampling, MaxRSS
-#     4.6 GB, so ~30 h in all; well past the 6-15 h estimate. 48 h leaves room,
-#     since a timeout loses the whole fit; 16G is ~3.5x the measured peak)
+#   sierrae (n 26.8k): 12                 measured > 24 h     -> 48 h / 16G, -c 8
+#     (first run 2026-11-28 at 24 h / 40G / -c 4: timed out at ~80% of sampling,
+#     MaxRSS 4.6 GB, so ~30 h in all; well past the 6-15 h estimate. 48 h leaves
+#     room, since a timeout loses the whole fit; 16G is ~3.5x the measured peak.
+#     -c 8 runs 2 threads per chain: reduce_sum splits the likelihood, which
+#     dominates at this n; expected ~1.3-1.8x faster, unmeasured - replace with
+#     sacct Elapsed after the run)
 #
 # Rerun a subset by overriding --array, e.g.
 #   sbatch --array=10 --mem=12G -t 05:00:00 hpc/run_size_bd_contrast_gam_modeling.sbatch
